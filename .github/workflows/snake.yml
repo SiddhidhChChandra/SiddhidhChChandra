@@ -1,5 +1,9 @@
 name: Generate contribution animation
 
+concurrency:
+  group: profile-animations
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
