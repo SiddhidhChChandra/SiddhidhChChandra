@@ -84,7 +84,7 @@ I enjoy understanding how things work under the hood, turning concepts into prac
 
 <div align="center">
 
-<img src="./assets/dante-contribution-battle.svg" width="100%" alt="Dante animation layered over the live crimson GitHub contribution snake" />
+<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/dante-contribution-battle.gif" width="100%" alt="Dante cutting across the animated GitHub contribution snake" />
 </div>
 
 <div align="center">
