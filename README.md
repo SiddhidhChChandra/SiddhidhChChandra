@@ -9,7 +9,7 @@
 </tr></table>
 
 <p align="center">
-  <img src="./assets/michael-chopra-wordmark.svg" width="92%" alt="Michael Chopra in a crimson gradient display typeface" />
+  
 </p>
 
 <br/>
