@@ -3,9 +3,9 @@
 <img src="./assets/oxblood-pixel-wave.svg" width="100%" alt="Custom pixelated black-to-crimson wave header" />
 
 <table width="100%" align="center"><tr>
-<td width="35%" align="right" valign="middle"><img src="./assets/pixel-fire-left.gif" width="100%" alt="Crimson pixel gradient panel" /></td>
+<td width="35%" align="right" valign="middle"><img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/pixel-wave-left.gif" width="100%" alt="Crimson pixel gradient panel" /></td>
 <td width="30%" align="center" valign="middle"><img src="./Ultrakill%20asthetic.jpeg" width="100%" alt="Ultrakill gothic artwork" /></td>
-<td width="35%" align="left" valign="middle"><img src="./assets/pixel-fire-right.gif" width="100%" alt="Crimson pixel gradient panel" /></td>
+<td width="35%" align="left" valign="middle"><img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/pixel-wave-right.gif" width="100%" alt="Crimson pixel gradient panel" /></td>
 </tr></table>
 
 <br/>
