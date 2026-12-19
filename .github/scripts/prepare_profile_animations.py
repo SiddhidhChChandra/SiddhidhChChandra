@@ -89,7 +89,7 @@ hi = np.minimum(lo+1, len(stops)-1)
 mix = (pos-lo)[...,None]
 bg = (stops[lo]*(1-mix)+stops[hi]*mix).astype(np.uint8)
 # subtle scanline/pixel texture
-bg[(yy % 32 == 0), :, :] = (bg[(yy % 32 == 0), :, :] * 0.82).astype(np.uint8)
+bg[yy[:, 0] % 32 == 0, :, :] = (bg[yy[:, 0] % 32 == 0, :, :] * 0.82).astype(np.uint8)
 base_banner = Image.fromarray(bg, "RGB")
 bd = ImageDraw.Draw(base_banner, "RGBA")
 for x,y,w,h in [(96,78,12,12),(132,110,8,8),(740,54,10,10),(812,82,8,8),(1036,44,12,12),(1120,96,8,8),(920,218,10,10),(1080,194,12,12)]:
