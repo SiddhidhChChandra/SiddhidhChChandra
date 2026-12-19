@@ -11,7 +11,7 @@ DIST.mkdir(exist_ok=True)
 # of a single global canvas and therefore never repeat or drift out of sync.
 import numpy as np
 
-PANEL_W, H, SCALE, FRAMES = 84, 500, 4, 48
+PANEL_W, H, SCALE, FRAMES = 84, 275, 4, 48
 W = PANEL_W * 3
 rng = np.random.default_rng(20261219)
 
