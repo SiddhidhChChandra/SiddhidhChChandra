@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/oxblood-pixel-wave.svg" width="100%" alt="Custom pixelated black-to-crimson wave header" />
+<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/animated-name-banner.gif" width="100%" alt="Animated Michael Chopra typewriter wordmark" />
 
 <table width="100%" align="center"><tr>
 <td width="24%" align="center" valign="middle"><img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/pixel-fire-left.gif" width="100%" alt="Connected animated oxblood fire" /></td>
