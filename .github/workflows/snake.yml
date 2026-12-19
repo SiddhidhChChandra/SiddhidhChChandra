@@ -34,9 +34,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install image renderer
-        run: pip install pillow
+        run: pip install pillow numpy
 
-      - name: Generate side waves and remove Dante matte flicker
+      - name: Generate connected fire and remove Dante matte flicker
         run: python .github/scripts/prepare_profile_animations.py
 
       - name: Publish profile animations
