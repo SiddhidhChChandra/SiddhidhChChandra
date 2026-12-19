@@ -63,6 +63,45 @@ for frames, name in [(left_frames, "pixel-fire-left.gif"), (right_frames, "pixel
     frames[0].save(DIST/name, save_all=True, append_images=frames[1:], duration=85,
                    loop=0, disposal=2, optimize=False)
 
+# Prepare transparent Dante frames for the animated header accent.
+src_path = ROOT / "dante-snake-slash.gif"
+if not src_path.exists():
+    raise SystemExit("Missing dante-snake-slash.gif source.")
+src = Image.open(src_path)
+rgba_frames = []
+dante_durations = []
+for frame_no in range(getattr(src, "n_frames", 1)):
+    src.seek(frame_no)
+    fr = src.convert("RGBA")
+    fw, fh = fr.size
+    px = fr.load()
+    visited = bytearray(fw * fh)
+    q = deque()
+    def enqueue(x, y):
+        idx = y * fw + x
+        if visited[idx]:
+            return
+        r, g, b, a = px[x, y]
+        if a and max(r, g, b) <= 10:
+            visited[idx] = 1
+            q.append((x, y))
+    for x in range(fw):
+        enqueue(x, 0)
+        enqueue(x, fh-1)
+    for y in range(fh):
+        enqueue(0, y)
+        enqueue(fw-1, y)
+    while q:
+        x, y = q.popleft()
+        for nx, ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+            if 0 <= nx < fw and 0 <= ny < fh:
+                enqueue(nx, ny)
+    for idx, transparent in enumerate(visited):
+        if transparent:
+            px[idx % fw, idx // fw] = (0, 0, 0, 0)
+    rgba_frames.append(fr)
+    dante_durations.append(src.info.get("duration", 100))
+
 # Refined animated name banner: one consistent premium typeface, restrained
 # oxblood lighting, no blocky skyline. Dante appears as a subtle animated accent.
 from PIL import ImageDraw, ImageFont
