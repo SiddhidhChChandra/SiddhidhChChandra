@@ -1,100 +1,93 @@
-<!--
-  MICHAEL CHOPRA // OXBLOOD TERMINAL
-  The hero artwork is stored at assets/ultrakill-bg.jpg.
-  Upload that exact file to the assets folder for it to render.
--->
-
 <div align="center">
 
-  <img src="assets/ultrakill-bg.jpg" alt="Ultrakill-inspired red and black gothic artwork" width="420" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6E1028,35:B51F45,70:E13A5B,100:8F1534&height=220&section=header&text=MICHAEL%20CHOPRA&fontSize=48&fontColor=FFF1F4&fontAlignY=38&animation=twinkling&desc=COMPUTER%20SCIENCE%20%2F%2F%20AI%20%2F%2F%20GENAI&descAlignY=60&descSize=15" width="100%" alt="Michael Chopra — red animated header" />
 
-  <br />
+<img src="./assets/ultrakill-bg.jpg" width="340" alt="Ultrakill-inspired red and black gothic artwork" />
 
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=14&duration=2800&pause=900&color=B43B55&center=true&vCenter=true&width=650&lines=%5B+INITIALIZING+PROFILE...+%5D;%3E+MICHAEL+CHOPRA;COMPUTER+SCIENCE+%2F%2F+AI+%2F%2F+GENAI;LEARN.+BUILD.+CONTRIBUTE." alt="Animated terminal-style introduction" />
+<br/>
 
-  <h1>MICHAEL CHOPRA</h1>
-  <p><strong>COMPUTER SCIENCE UNDERGRADUATE</strong></p>
-  <p><code>AI / MACHINE LEARNING</code> &nbsp; <code>GENERATIVE AI</code> &nbsp; <code>OPEN SOURCE</code></p>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=800&size=18&duration=2200&pause=700&color=E13A5B&center=true&vCenter=true&width=760&lines=%3E+INITIALIZING+MICHAEL+CHOPRA...;%3E+LEARNING+MACHINE+INTELLIGENCE;%3E+EXPLORING+GENERATIVE+AI;%3E+BUILDING.+BREAKING.+REBUILDING." alt="Animated terminal introduction" />
 
-  <p>
-    <a href="https://github.com/SiddhidhChChandra"><img src="https://img.shields.io/badge/GITHUB-0B0B0D?style=for-the-badge&logo=github&logoColor=E7DDE0" /></a>
-    <a href="https://github.com/SiddhidhChChandra?tab=repositories"><img src="https://img.shields.io/badge/REPOSITORIES-541B2A?style=for-the-badge&logo=github&logoColor=F4E9EC" /></a>
-    <a href="https://github.com/SiddhidhChChandra?tab=followers"><img src="https://img.shields.io/badge/FOLLOW-7E263D?style=for-the-badge&logo=github&logoColor=FFFFFF" /></a>
-  </p>
+<p>
+  <img src="https://img.shields.io/badge/IDENTITY-MICHAEL%20CHOPRA-B51F45?style=for-the-badge&labelColor=210810" />
+  <img src="https://img.shields.io/badge/FOCUS-AI%20%2F%20ML-E13A5B?style=for-the-badge&labelColor=210810" />
+  <img src="https://img.shields.io/badge/STATUS-LEARNING%20%26%20BUILDING-8F1534?style=for-the-badge&labelColor=210810" />
+</p>
 
-  <br />
+<p><em>“Turn curiosity into capability.”</em></p>
 
-  <p><em>“Turn curiosity into capability.”</em></p>
+<a href="https://github.com/SiddhidhChChandra"><img src="https://img.shields.io/badge/GITHUB-B51F45?style=flat-square&logo=github&logoColor=white" /></a>
+&nbsp;
+<a href="https://github.com/SiddhidhChChandra?tab=repositories"><img src="https://img.shields.io/badge/REPOSITORIES-8F1534?style=flat-square&logo=github&logoColor=white" /></a>
+&nbsp;
+<a href="https://github.com/SiddhidhChChandra?tab=followers"><img src="https://img.shields.io/badge/FOLLOW-E13A5B?style=flat-square&logo=github&logoColor=white" /></a>
 
 </div>
 
----
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:8F1534,50:E13A5B,100:6E1028&height=5&section=header" width="100%" alt="" />
 
-<div align="center">
-  <sub><code>01 / THE OPERATOR</code></sub>
-</div>
+## <img src="https://img.shields.io/badge/01-ABOUT_ME-B51F45?style=for-the-badge&labelColor=210810" />
 
-### WHO I AM
+I'm **Siddhidh Chandra**, a computer science undergraduate focused on learning by building. I'm exploring **machine learning, generative AI, Python, Java, and software engineering** while strengthening my fundamentals and getting involved in open source.
 
-I'm **Siddhidh Chandra** — a computer science undergraduate who enjoys understanding how technology works and turning that curiosity into things I can build.
+I enjoy understanding how things work under the hood, turning concepts into practical experiments, and improving through iteration.
 
-My current interests sit around **machine learning, generative AI, Python, and software engineering**. I'm strengthening my fundamentals, experimenting with ideas, and learning how to contribute to open-source projects.
-
-I value the process: understand the problem, build a first version, test it, break it, and make it better.
-
----
-
-<div align="center">
-  <sub><code>02 / CURRENT DIRECTIVES</code></sub>
-</div>
+## <img src="https://img.shields.io/badge/02-CURRENT_DIRECTIVES-B51F45?style=for-the-badge&labelColor=210810" />
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>▸ LEARNING</h3>
-      - Machine learning foundations<br/>
-      - Generative AI and LLM concepts<br/>
-      - Python, Java and core CS<br/>
-      - Git, GitHub and collaboration
-    </td>
-    <td width="50%" valign="top">
-      <h3>▸ BUILDING</h3>
-      - Practical software projects<br/>
-      - Data-driven applications<br/>
-      - Experiments with AI tools<br/>
-      - A consistent open-source habit
-    </td>
-  </tr>
+<tr>
+<td width="50%" valign="top">
+
+### <font color="#E13A5B">▸ LEARNING</font>
+
+- Machine learning foundations
+- LLMs and generative AI
+- Python, Java and core CS
+- Git, GitHub and collaboration
+
+</td>
+<td width="50%" valign="top">
+
+### <font color="#E13A5B">▸ BUILDING</font>
+
+- Practical software projects
+- Data-driven applications
+- AI-powered experiments
+- Open-source contributions
+
+</td>
+</tr>
 </table>
 
----
+## <img src="https://img.shields.io/badge/03-TOOLCHAIN-B51F45?style=for-the-badge&labelColor=210810" />
 
 <div align="center">
-  <sub><code>03 / THE TOOLCHAIN</code></sub>
-  <br/><br/>
-  <img src="https://skillicons.dev/icons?i=python,java,numpy,pandas,git,github,vscode&theme=dark" alt="Technology stack" />
+<img src="https://skillicons.dev/icons?i=python,java,numpy,pandas,git,github,vscode&theme=dark" alt="Technology stack" />
 </div>
 
----
+## <img src="https://img.shields.io/badge/04-DEVELOPER_TELEMETRY-B51F45?style=for-the-badge&labelColor=210810" />
 
 <div align="center">
-  <sub><code>04 / LIVE TELEMETRY</code></sub>
-  <br/><br/>
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=SiddhidhChChandra&show_icons=true&hide_border=true&bg_color=0D0B0D&title_color=B43B55&text_color=D9CDD1&icon_color=9B3049&rank_icon=github" alt="GitHub statistics" />
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SiddhidhChChandra&layout=compact&hide_border=true&bg_color=0D0B0D&title_color=B43B55&text_color=D9CDD1" alt="Most used languages" />
-  <br/><br/>
-  <img width="70%" src="https://streak-stats.demolab.com?user=SiddhidhChChandra&hide_border=true&background=0D0B0D&ring=B43B55&fire=B43B55&currStreakLabel=B43B55&sideLabels=D9CDD1&currStreakNum=F2E8EB&sideNums=F2E8EB&dates=8D8085" alt="Contribution streak" />
-  <br/><br/>
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=SiddhidhChChandra&bg_color=0D0B0D&color=D9CDD1&line=B43B55&point=F2E8EB&area=true&hide_border=true" alt="Contribution activity graph" />
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=SiddhidhChChandra&show_icons=true&hide_border=true&bg_color=210810&title_color=E13A5B&text_color=FFE8ED&icon_color=FF6B88&rank_icon=github" alt="GitHub statistics" />
+<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SiddhidhChChandra&layout=compact&hide_border=true&bg_color=210810&title_color=E13A5B&text_color=FFE8ED" alt="Most used languages" />
+<br/><br/>
+<img width="72%" src="https://streak-stats.demolab.com?user=SiddhidhChChandra&hide_border=true&background=210810&ring=E13A5B&fire=FF6B88&currStreakLabel=E13A5B&sideLabels=FFE8ED&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=C98A99" alt="GitHub contribution streak" />
+<br/><br/>
+<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=SiddhidhChChandra&bg_color=210810&color=FFE8ED&line=E13A5B&point=FFB2C1&area=true&area_color=8F1534&hide_border=true" alt="Contribution activity graph" />
 </div>
 
----
+## <img src="https://img.shields.io/badge/05-CONTRIBUTION_SIGNAL-B51F45?style=for-the-badge&labelColor=210810" />
+
+<div align="center">
+<img src="./assets/github-contribution-grid-snake.svg" alt="Animated contribution graph" width="100%" />
+</div>
 
 <div align="center">
 
-  <h3><code>05 / END OF TRANSMISSION</code></h3>
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0D0B0D,45:35111D,100:8A263F&height=3&section=footer" width="100%" alt="" />
-  <p><strong>LEARN &nbsp; / &nbsp; BUILD &nbsp; / &nbsp; CONTRIBUTE</strong></p>
-  <sub>MICHAEL CHOPRA · EST. 2026</sub>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6E1028,40:B51F45,100:E13A5B&height=130&section=footer&animation=twinkling" width="100%" alt="" />
+
+<strong><code>LEARN&nbsp; / &nbsp;BUILD&nbsp; / &nbsp;CONTRIBUTE</code></strong>
+
+<sub>MICHAEL CHOPRA · EST. 2026</sub>
 
 </div>
