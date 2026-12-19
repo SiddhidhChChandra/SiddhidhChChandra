@@ -84,7 +84,9 @@ I enjoy understanding how things work under the hood, turning concepts into prac
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/main/dante-snake-slash.gif" width="42%" alt="Dante animated slash" />\n<br/><br/>\n<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/github-contribution-grid-snake.svg" width="100%" alt="Animated GitHub contribution snake" />
+<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/main/dante-snake-slash.gif" width="42%" alt="Dante animated slash" />
+<br/><br/>
+<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/github-contribution-grid-snake.svg" width="100%" alt="Animated GitHub contribution snake" />
 </div>
 
 <div align="center">
