@@ -7,40 +7,57 @@ ROOT = Path.cwd()
 DIST = ROOT / "profile-dist"
 DIST.mkdir(exist_ok=True)
 
-# Broad horizontal pixel bands that travel sideways. No flame tongues/shapes.
-W, H = 84, 325
-COLORS = [
-    (5, 3, 8), (13, 4, 11), (27, 5, 15), (48, 6, 20),
-    (73, 7, 25), (101, 8, 31), (132, 10, 39), (164, 13, 48),
-    (194, 18, 57), (222, 25, 68), (245, 39, 82), (255, 75, 111)
-]
+# One continuous retro-fire field spans both side panels and the hidden centre.
+# The two exported GIFs are crops from the SAME frames, so motion stays phase-locked.
+import numpy as np
 
-def make_wave(seed, mirror=False):
-    rng = random.Random(seed)
-    jitter = [[rng.choice([-2,-1,0,0,0,1,2]) for _ in range(W)] for _ in range(5)]
-    frames = []
-    for frame in range(32):
-        phase = 2 * math.pi * frame / 32
-        im = Image.new("RGB", (W,H))
-        px = im.load()
-        for x in range(W):
-            xx = W-1-x if mirror else x
-            bounds = []
-            for k, base in enumerate([32, 57, 83, 109, 133]):
-                drift = (5 + (k%2)) * math.sin(xx*0.105 - phase + k*0.82)
-                ripple = 2.5 * math.sin(xx*0.235 - phase*1.15 + k*1.4)
-                bounds.append(int(base + drift + ripple + jitter[k][xx]))
-            for y in range(H):
-                band = sum(y >= edge for edge in bounds)
-                grad = int((y/(H-1))*4.0)
-                idx = max(0, min(len(COLORS)-1, grad + band))
-                px[x,y] = COLORS[idx]
-        frames.append(im.resize((336,1300), Image.Resampling.NEAREST))
-    return frames
+W, H = 252, 325                 # three 84px panels: left, hidden centre, right
+PANEL_W = 84
+SCALE = 4
+FRAMES = 40
+rng = np.random.default_rng(2026)
 
-for seed,name,mirror in [(31,"pixel-wave-left.gif",False),(73,"pixel-wave-right.gif",True)]:
-    frames = make_wave(seed,mirror)
-    frames[0].save(DIST/name,save_all=True,append_images=frames[1:],duration=95,loop=0,disposal=2,optimize=False)
+# Build a deterministic, tiled pixel-noise field. Coarse and fine layers create
+# chunky smoke, irregular flame tongues and the dark flicker seen in retro fire.
+coarse = rng.random((H, W), dtype=np.float32)
+fine = rng.random((H, W), dtype=np.float32)
+mid = rng.random((H, W), dtype=np.float32)
+# Brightness rises from the lower edge; turbulent boundaries break up the gradient.
+yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+base = np.clip((yy - 0.10) / 0.90, 0, 1)
+palette = np.array([
+    [3, 2, 6], [8, 3, 9], [17, 4, 13], [31, 5, 18],
+    [51, 6, 24], [76, 7, 31], [105, 9, 39], [137, 12, 48],
+    [169, 16, 58], [199, 22, 68], [226, 31, 80], [250, 48, 98],
+    [255, 91, 125]
+], dtype=np.uint8)
+
+left_frames, right_frames = [], []
+for frame in range(FRAMES):
+    # Right-to-left movement: sample progressively farther right in the tiled field.
+    shift = int(round(frame * 5.0))
+    xs = (np.arange(W) + shift) % W
+    a = coarse[:, xs]
+    b = fine[:, (xs * 3 + frame * 2) % W]
+    c = mid[:, (xs * 2 + frame) % W]
+    flicker = (a - 0.5) * 0.46 + (b - 0.5) * 0.25 + (c - 0.5) * 0.18
+    # Irregular rising tongues and smoky dark pockets, with slow vertical drift.
+    tongue = np.sin((xs[None, :] * 0.075) + (yy * 13.0) - frame * 0.24)
+    turbulence = np.sin((xs[None, :] * 0.031) - (yy * 19.0) + frame * 0.17)
+    intensity = base + flicker + 0.11 * tongue + 0.08 * turbulence
+    intensity = np.clip((intensity - 0.13) * 1.28, 0, 1)
+    # Quantize to a small palette for authentic chunky pixel-art rendering.
+    idx = np.clip((intensity * (len(palette) - 1)).astype(np.int16), 0, len(palette)-1)
+    rgb = Image.fromarray(palette[idx], "RGB")
+    # Export matching time slices from one global fire canvas.
+    left = rgb.crop((0, 0, PANEL_W, H)).resize((PANEL_W*SCALE, H*SCALE), Image.Resampling.NEAREST)
+    right = rgb.crop((2*PANEL_W, 0, 3*PANEL_W, H)).resize((PANEL_W*SCALE, H*SCALE), Image.Resampling.NEAREST)
+    left_frames.append(left)
+    right_frames.append(right)
+
+for frames, name in [(left_frames, "pixel-fire-left.gif"), (right_frames, "pixel-fire-right.gif")]:
+    frames[0].save(DIST/name, save_all=True, append_images=frames[1:], duration=85,
+                   loop=0, disposal=2, optimize=False)
 
 # Clean Dante source GIF: remove only near-black matte pixels connected to frame edges,
 # preserve the dark silhouette, then encode every frame against one shared palette.
