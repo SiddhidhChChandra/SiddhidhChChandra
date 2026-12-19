@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230">
+<defs>
+  <linearGradient id="name" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffb6c6"/>
+    <stop offset=".34" stop-color="#f04b70"/>
+    <stop offset=".68" stop-color="#e13a5b"/>
+    <stop offset="1" stop-color="#ff9aaf"/>
+  </linearGradient>
+  <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#6e1028" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#e13a5b"/>
+    <stop offset="1" stop-color="#6e1028" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="230" rx="18" fill="#10070b"/>
+<path d="M60 186 H1140" stroke="url(#rule)" stroke-width="2"/>
+<text x="600" y="145" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="2" fill="url(#name)">MICHAEL CHOPRA</text>
+</svg>
