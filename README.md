@@ -6,6 +6,7 @@
 
   <h1>MICHAEL CHOPRA</h1>
   <p><strong>Computer Science Undergraduate · AI/ML · GenAI · Open Source</strong></p>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1400&color=C75A72&center=true&vCenter=true&width=600&lines=Learning+by+building;Exploring+AI%2FML+%26+GenAI;Open-source+in+progress" alt="Animated developer tagline" />
   <p><em>Curiosity into code. Ideas into systems.</em></p>
 
   <p>
