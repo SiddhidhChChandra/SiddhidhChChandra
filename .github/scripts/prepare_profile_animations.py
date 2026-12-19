@@ -115,6 +115,74 @@ for rgb in samples:
     encoded.append(p)
 encoded[0].save(DIST/"dante-snake-slash-clean.gif",save_all=True,append_images=encoded[1:],
                 duration=durations,loop=0,disposal=1,optimize=False)
+# Animated typewriter wordmark for the top of the profile.
+# Recreates the existing oxblood banner and reveals MICHAEL CHOPRA character by character.
+from PIL import ImageDraw, ImageFont
+
+BW, BH = 1200, 300
+try:
+    font_main = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf", 91)
+    font_script = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-BoldItalic.ttf", 77)
+    font_small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 15)
+    font_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 17)
+except OSError:
+    font_main = ImageFont.load_default()
+    font_script = ImageFont.load_default()
+    font_small = font_main
+    font_sub = font_main
+
+# Fixed banner background: dark oxblood gradient, pixel skyline and tiny sparks.
+yy, xx = np.mgrid[0:BH, 0:BW]
+t = xx / float(BW-1)
+stops = np.array([[5,5,7],[22,7,14],[75,11,32],[169,22,59],[237,49,89]], dtype=np.float32)
+pos = t * (len(stops)-1)
+lo = np.floor(pos).astype(int)
+hi = np.minimum(lo+1, len(stops)-1)
+mix = (pos-lo)[...,None]
+bg = (stops[lo]*(1-mix)+stops[hi]*mix).astype(np.uint8)
+# subtle scanline/pixel texture
+bg[(yy % 32 == 0), :, :] = (bg[(yy % 32 == 0), :, :] * 0.82).astype(np.uint8)
+base_banner = Image.fromarray(bg, "RGB")
+bd = ImageDraw.Draw(base_banner, "RGBA")
+for x,y,w,h in [(96,78,12,12),(132,110,8,8),(740,54,10,10),(812,82,8,8),(1036,44,12,12),(1120,96,8,8),(920,218,10,10),(1080,194,12,12)]:
+    bd.rectangle((x,y,x+w,y+h), fill=(255,107,138,170))
+bd.polygon([(0,210),(96,210),(96,194),(160,194),(160,222),(224,222),(224,190),(288,190),(288,204),(352,204),(352,168),(416,168),(416,190),(480,190),(480,152),(544,152),(544,177),(608,177),(608,137),(672,137),(672,165),(736,165),(736,119),(800,119),(800,145),(864,145),(864,105),(928,105),(928,130),(992,130),(992,85),(1056,85),(1056,110),(1120,110),(1120,70),(1200,70),(1200,300),(0,300)], fill=(8,5,12,180))
+bd.text((78,75), "DEVELOPER / PROFILE", font=font_small, fill=(255,195,208,255), spacing=7)
+bd.text((82,222), "COMPUTER SCIENCE  //  AI  //  GENAI", font=font_sub, fill=(255,195,208,255))
+for x in (82,102,122,142):
+    bd.rectangle((x,246,x+12,258), fill=(255,85,121,255))
+
+def text_width(draw, value, font):
+    return draw.textbbox((0,0), value, font=font)[2]
+
+def wordmark_frame(count, cursor_on=True):
+    im = base_banner.copy()
+    d = ImageDraw.Draw(im)
+    first = "MICHAEL"[:min(count,7)]
+    second_count = max(0, count-7)
+    second = "CHOPRA"[:min(second_count,6)]
+    x1, y = 75, 158
+    d.text((x1,y), first, font=font_main, fill=(255,154,176), anchor="ls", stroke_width=1, stroke_fill=(62,5,23))
+    x2 = 485
+    if second:
+        d.text((x2,y), second, font=font_script, fill=(255,241,244), anchor="ls", stroke_width=1, stroke_fill=(80,8,28))
+    end_x = x2 + text_width(d, second, font_script) if second else x1 + text_width(d, first, font_main)
+    if cursor_on:
+        d.rectangle((end_x+7, 88, end_x+13, 165), fill=(255,224,234))
+    d.line((80,180,780,180), fill=(255,85,121), width=2)
+    d.line((80,186,430,186), fill=(255,178,194,120), width=1)
+    return im
+
+frames, durations = [], []
+# Type each character in sequence, then blink cursor and hold the completed name.
+for n in range(14):
+    frames.append(wordmark_frame(n+1, True)); durations.append(105)
+for blink in range(8):
+    frames.append(wordmark_frame(13, blink % 2 == 0)); durations.append(170)
+frames.append(wordmark_frame(13, False)); durations.append(1500)
+frames[0].save(DIST/"animated-name-banner.gif", save_all=True, append_images=frames[1:],
+               duration=durations, loop=0, disposal=2, optimize=True)
+
 snake = ROOT / "dist" / "github-contribution-grid-snake.svg"
 if snake.exists():
     (DIST / snake.name).write_bytes(snake.read_bytes())
