@@ -2,11 +2,9 @@
 
 <img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/animated-name-banner.gif" width="100%" alt="Animated Michael Chopra typewriter wordmark" />
 
-<table width="100%" align="center"><tr>
-<td width="24%" align="center" valign="middle"><img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/pixel-fire-left.gif" width="100%" alt="Connected animated oxblood fire" /></td>
-<td width="52%" align="center" valign="middle"><img src="./Ultrakill%20asthetic.jpeg" width="100%" alt="Ultrakill gothic artwork" /></td>
-<td width="24%" align="center" valign="middle"><img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/pixel-fire-right.gif" width="100%" alt="Connected animated oxblood fire" /></td>
-</tr></table>
+<div align="center">
+<img src="./Ultrakill%20asthetic.jpeg" width="78%" alt="ULTRAKILL gothic artwork" />
+</div>
 
 <p align="center">
   
