@@ -101,10 +101,10 @@ bd.line((74,256,790,256), fill=(145,28,57,180), width=2)
 bd.line((74,260,420,260), fill=(255,92,128,110), width=1)
 
 # Use the cleaned Dante frames already prepared above, cropped to a compact accent.
-dante_rgb = [im.convert("RGB") for im in encoded]
+dante_rgba = rgba_frames
 def make_dante_accent(index):
-    src = dante_rgb[index % len(dante_rgb)]
-    # Fit without distortion, keeping the character/action fully inside its panel.
+    src = dante_rgba[index % len(dante_rgba)]
+    # Fit without distortion and preserve transparency around Dante.
     target_w, target_h = 205, 250
     scale = min(target_w/src.width, target_h/src.height)
     size = (max(1,int(src.width*scale)), max(1,int(src.height*scale)))
@@ -127,7 +127,7 @@ def wordmark_frame(count, cursor_on=True, frame_index=0):
     ay = (BH-accent.height)//2
     # Dark transparent-looking backing keeps the Dante cutout integrated with banner.
     d.rounded_rectangle((940,22,1180,278), radius=8, fill=(4,2,6,190), outline=(164,30,65,120), width=2)
-    im.paste(accent,(ax+(205-accent.width)//2,ay))
+    im.paste(accent,(ax+(205-accent.width)//2,ay),accent.getchannel("A"))
     return im
 
 frames, durations = [], []
