@@ -49,8 +49,8 @@ for frame in range(FRAMES):
     wave = (0.10 * np.sin(xs[None, :] * 0.075 - frame * 0.19 + yy * 8.0)
             + 0.055 * np.sin(xs[None, :] * 0.031 + frame * 0.13 - yy * 17.0))
     # The flame front undulates; bright cores form beneath darker smoky gaps.
-    flame_front = 0.48 + 0.18 * np.sin(xs[None, :] * 0.045 - frame * 0.17) + turbulence * 0.55
-    height_field = yy - (1.0 - flame_front)
+    flame_front = 0.24 + 0.15 * np.sin(xs[None, :] * 0.045 - frame * 0.17) + turbulence * 0.42
+    height_field = yy - flame_front
     body = np.clip((height_field + wave + turbulence * 0.48) * 2.8, 0, 1)
     core = np.clip((body - 0.46) * 1.75 + (c - 0.43) * 0.34, 0, 1)
     # Dark, moving smoke pockets and black flicker break up the glow.
