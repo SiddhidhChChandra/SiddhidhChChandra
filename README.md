@@ -2,7 +2,11 @@
 
 <img src="./assets/oxblood-pixel-wave.svg" width="100%" alt="Custom pixelated black-to-crimson wave header" />
 
-<img src="./assets/ultrakill-pixel-frame.svg" width="100%" alt="Ultrakill artwork framed by a crimson pixel-gradient field" />
+<table width="100%" align="center"><tr>
+<td width="35%" align="right" valign="middle"><img src="./assets/pixel-left.svg" width="100%" alt="Crimson pixel gradient panel" /></td>
+<td width="30%" align="center" valign="middle"><img src="./Ultrakill%20asthetic.jpeg" width="100%" alt="Ultrakill gothic artwork" /></td>
+<td width="35%" align="left" valign="middle"><img src="./assets/pixel-right.svg" width="100%" alt="Crimson pixel gradient panel" /></td>
+</tr></table>
 
 <br/>
 
