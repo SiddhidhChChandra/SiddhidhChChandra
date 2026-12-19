@@ -1,7 +1,7 @@
 from PIL import Image
 import math, random
 from pathlib import Path
-OUT = Path("dist"); OUT.mkdir(exist_ok=True)
+OUT = Path("dist"); OUT.mkdir(exist_ok=True); OUT.chmod(0o755)
 W, H = 72, 150
 PALETTE = [(5,4,8),(12,5,10),(24,5,13),(43,6,17),(68,7,23),(94,8,29),(125,10,37),(157,13,46),(188,17,55),(220,23,65),(244,35,79)]
 def render(seed, mirror=False):
