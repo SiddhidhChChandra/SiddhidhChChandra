@@ -84,9 +84,7 @@ I enjoy understanding how things work under the hood, turning concepts into prac
 
 <div align="center">
 
-<img src="./dante-snake-slash.gif" width="240" alt="Animated Dante-inspired swordsman cutting through a crimson pixel snake" />
-
-<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/github-contribution-grid-snake.svg" alt="Animated contribution graph" width="100%" />
+<img src="./assets/dante-contribution-battle.svg" width="100%" alt="Dante animation layered over the live crimson GitHub contribution snake" />
 </div>
 
 <div align="center">
