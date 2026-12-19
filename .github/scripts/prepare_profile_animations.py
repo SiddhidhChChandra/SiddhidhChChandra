@@ -118,26 +118,32 @@ except OSError:
     small_font = name_font
     sub_font = name_font
 
-# Clean, dark oxblood gradient with a soft red glow and a restrained slash motif.
+# Split banner: oxblood red on the LEFT for the name, pure near-black
+# on the RIGHT for Dante. A crisp diagonal seam ties both halves together.
 yy, xx = np.mgrid[0:BH, 0:BW]
-t = xx / float(BW-1)
-stops = np.array([[5,5,8],[17,5,12],[43,7,21],[74,9,29],[105,12,38]], dtype=np.float32)
-pos = t * (len(stops)-1)
-lo = np.floor(pos).astype(int)
-hi = np.minimum(lo+1, len(stops)-1)
-mix = (pos-lo)[...,None]
-bg = (stops[lo]*(1-mix)+stops[hi]*mix).astype(np.uint8)
-# Soft glow concentrated behind the right-hand accent.
-glow = np.exp(-(((xx-1030)/250.0)**2 + ((yy-145)/190.0)**2))[:,:,None]
-bg = np.clip(bg.astype(np.float32) + glow*np.array([72,5,25],dtype=np.float32),0,255).astype(np.uint8)
+split = 900
+left_t = np.clip(xx / float(split), 0, 1)
+red_stops = np.array([[105, 5, 22], [145, 7, 29], [178, 10, 38], [205, 16, 48]], dtype=np.float32)
+red_pos = left_t * (len(red_stops)-1)
+red_lo = np.floor(red_pos).astype(int)
+red_hi = np.minimum(red_lo+1, len(red_stops)-1)
+red_mix = (red_pos-red_lo)[...,None]
+red_bg = red_stops[red_lo]*(1-red_mix)+red_stops[red_hi]*red_mix
+black_bg = np.zeros((BH, BW, 3), dtype=np.float32)
+black_bg[:] = (4, 3, 6)
+# Red glow remains entirely on the name side; Dante's side stays black.
+red_glow = np.exp(-(((xx-560)/360.0)**2 + ((yy-145)/210.0)**2))[:,:,None]
+red_bg = np.clip(red_bg + red_glow*np.array([30, 2, 7], dtype=np.float32), 0, 255)
+bg = np.where((xx < split)[:,:,None], red_bg, black_bg).astype(np.uint8)
 base_banner = Image.fromarray(bg, "RGB")
 bd = ImageDraw.Draw(base_banner, "RGBA")
-bd.polygon([(880,0),(1010,0),(820,300),(700,300)], fill=(160,18,52,34))
-bd.line((900,0,720,300), fill=(255,75,112,80), width=2)
-bd.text((72,62), "DEVELOPER  /  PROFILE", font=small_font, fill=(224,166,180,255))
-bd.text((74,238), "COMPUTER SCIENCE   //   AI   //   GENAI", font=sub_font, fill=(210,158,172,255))
-bd.line((74,256,790,256), fill=(145,28,57,180), width=2)
-bd.line((74,260,420,260), fill=(255,92,128,110), width=1)
+# Slanted seam between the two halves.
+bd.polygon([(870,0),(925,0),(865,300),(810,300)], fill=(0,0,0,100))
+bd.line((925,0,865,300), fill=(255,65,88,150), width=2)
+bd.text((72,62), "DEVELOPER  /  PROFILE", font=small_font, fill=(255,205,213,255))
+bd.text((74,238), "COMPUTER SCIENCE   //   AI   //   GENAI", font=sub_font, fill=(255,190,201,255))
+bd.line((74,256,790,256), fill=(255,90,112,190), width=2)
+bd.line((74,260,420,260), fill=(255,160,170,130), width=1)
 
 # Use the cleaned Dante frames already prepared above, cropped to a compact accent.
 dante_rgba = rgba_frames
