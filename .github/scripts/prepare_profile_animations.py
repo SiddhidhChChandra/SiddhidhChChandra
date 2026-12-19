@@ -4,9 +4,8 @@ from pathlib import Path
 import math, random
 
 ROOT = Path.cwd()
-DIST = ROOT / "dist"
+DIST = ROOT / "profile-dist"
 DIST.mkdir(exist_ok=True)
-DIST.chmod(0o755)
 
 # Broad horizontal pixel bands that travel sideways. No flame tongues/shapes.
 W, H = 84, 150
@@ -102,4 +101,7 @@ for fr in rgba_frames:
     encoded.append(p)
 encoded[0].save(DIST/"dante-snake-slash-clean.gif",save_all=True,append_images=encoded[1:],
                 duration=durations,loop=0,transparency=0,disposal=2,optimize=False)
+snake = ROOT / "dist" / "github-contribution-grid-snake.svg"
+if snake.exists():
+    (DIST / snake.name).write_bytes(snake.read_bytes())
 print("Generated two pixel-wave GIFs and cleaned Dante GIF.")
