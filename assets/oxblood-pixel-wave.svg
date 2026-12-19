@@ -10,7 +10,7 @@
 <path d="M0 244H128V228H192V248H288V220H352V236H448V204H512V222H608V188H672V208H768V176H832V195H928V160H992V182H1088V144H1152V164H1200V300H0Z" fill="#08070a" opacity=".78"/>
 <g fill="#ff6b8a" opacity=".65"><rect x="96" y="78" width="12" height="12"/><rect x="132" y="110" width="8" height="8"/><rect x="740" y="54" width="10" height="10"/><rect x="812" y="82" width="8" height="8"/><rect x="1036" y="44" width="12" height="12"/><rect x="1120" y="96" width="8" height="8"/><rect x="920" y="218" width="10" height="10"/><rect x="1080" y="194" width="12" height="12"/></g>
 <text x="78" y="75" fill="#ffc3d0" font-family="monospace" font-size="15" letter-spacing="7">DEVELOPER / PROFILE</text>
-<text x="75" y="158" fill="#ff9ab0" opacity=".9" font-family="Georgia,Times New Roman,serif" font-size="77" font-style="italic" font-weight="bold" letter-spacing="2" filter="url(#shadow)">MICHAEL</text>
+<text x="75" y="158" fill="#ff9ab0" opacity=".9" font-family="Impact, Haettenschweiler, Arial Narrow, sans-serif" font-size="91" font-style="normal" font-weight="900" letter-spacing="3" filter="url(#shadow)">MICHAEL</text>
 <text x="485" y="158" fill="#fff1f4" font-family="Georgia,Times New Roman,serif" font-size="77" font-style="italic" font-weight="bold" letter-spacing="2" filter="url(#shadow)">CHOPRA</text>
 <path d="M80 180H780" stroke="#ff5579" stroke-width="2"/><path d="M80 186H430" stroke="#ffb2c2" stroke-opacity=".45" stroke-width="1"/>
 <text x="82" y="222" fill="#ffc3d0" font-family="monospace" font-size="17" letter-spacing="5">COMPUTER SCIENCE  //  AI  //  GENAI</text>
