@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6E1028,35:B51F45,70:E13A5B,100:8F1534&height=220&section=header&text=MICHAEL%20CHOPRA&fontSize=48&fontColor=FFF1F4&fontAlignY=38&animation=twinkling&desc=COMPUTER%20SCIENCE%20%2F%2F%20AI%20%2F%2F%20GENAI&descAlignY=60&descSize=15" width="100%" alt="Michael Chopra — red animated header" />
+<img src="./assets/oxblood-pixel-wave.svg" width="100%" alt="Custom pixelated black-to-crimson wave header" />
 
 <img src="./assets/ultrakill-bg.jpg" width="340" alt="Ultrakill-inspired red and black gothic artwork" />
 
