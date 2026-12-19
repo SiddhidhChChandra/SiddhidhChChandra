@@ -1,38 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
 <defs>
-  <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#050507"/>
-    <stop offset=".28" stop-color="#16070d"/>
-    <stop offset=".58" stop-color="#4b0b20"/>
-    <stop offset=".82" stop-color="#a9163b"/>
-    <stop offset="1" stop-color="#ed3159"/>
-  </linearGradient>
-  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#5d1028" stop-opacity="0"/>
-    <stop offset=".55" stop-color="#b71943" stop-opacity=".25"/>
-    <stop offset="1" stop-color="#ff6686" stop-opacity=".7"/>
-  </linearGradient>
-  <pattern id="pixels" width="32" height="32" patternUnits="userSpaceOnUse">
-    <path d="M0 0H32V32H0Z" fill="none" stroke="#ffb2c2" stroke-opacity=".08" stroke-width="1"/>
-  </pattern>
-  <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050507"/><stop offset=".28" stop-color="#16070d"/><stop offset=".58" stop-color="#4b0b20"/><stop offset=".82" stop-color="#a9163b"/><stop offset="1" stop-color="#ed3159"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d1028" stop-opacity="0"/><stop offset=".55" stop-color="#b71943" stop-opacity=".25"/><stop offset="1" stop-color="#ff6686" stop-opacity=".7"/></linearGradient>
+ <pattern id="pixels" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H32V32H0Z" fill="none" stroke="#ffb2c2" stroke-opacity=".08" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dx="5" dy="7" result="off"/><feComponentTransfer><feFuncA type="linear" slope=".8"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="1200" height="300" fill="url(#base)"/>
-<rect width="1200" height="300" fill="url(#pixels)"/>
+<rect width="1200" height="300" fill="url(#base)"/><rect width="1200" height="300" fill="url(#pixels)"/>
 <path d="M0 210H96V194H160V222H224V190H288V204H352V168H416V190H480V152H544V177H608V137H672V165H736V119H800V145H864V105H928V130H992V85H1056V110H1120V70H1200V300H0Z" fill="url(#glow)"/>
 <path d="M0 244H128V228H192V248H288V220H352V236H448V204H512V222H608V188H672V208H768V176H832V195H928V160H992V182H1088V144H1152V164H1200V300H0Z" fill="#08070a" opacity=".78"/>
-<g fill="#ff6b8a" opacity=".65">
-<rect x="96" y="78" width="12" height="12"/><rect x="132" y="110" width="8" height="8"/>
-<rect x="740" y="54" width="10" height="10"/><rect x="812" y="82" width="8" height="8"/>
-<rect x="1036" y="44" width="12" height="12"/><rect x="1120" y="96" width="8" height="8"/>
-<rect x="920" y="218" width="10" height="10"/><rect x="1080" y="194" width="12" height="12"/>
-</g>
-<g fill="#fff0f3" opacity=".16">
-<rect x="0" y="0" width="1200" height="3"/><rect x="0" y="297" width="1200" height="3"/>
-</g>
-<text x="76" y="128" fill="#fff1f4" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="800" letter-spacing="4">MICHAEL CHOPRA</text>
-<text x="80" y="169" fill="#ffc3d0" font-family="monospace" font-size="17" letter-spacing="4">COMPUTER SCIENCE  //  AI  //  GENAI</text>
-<rect x="80" y="190" width="220" height="4" fill="#ff5579"/>
-<rect x="300" y="190" width="64" height="4" fill="#ff5579" opacity=".55"/>
-<rect x="364" y="190" width="24" height="4" fill="#ff5579" opacity=".25"/>
+<g fill="#ff6b8a" opacity=".65"><rect x="96" y="78" width="12" height="12"/><rect x="132" y="110" width="8" height="8"/><rect x="740" y="54" width="10" height="10"/><rect x="812" y="82" width="8" height="8"/><rect x="1036" y="44" width="12" height="12"/><rect x="1120" y="96" width="8" height="8"/><rect x="920" y="218" width="10" height="10"/><rect x="1080" y="194" width="12" height="12"/></g>
+<text x="78" y="75" fill="#ffc3d0" font-family="monospace" font-size="15" letter-spacing="7">DEVELOPER / PROFILE</text>
+<text x="75" y="158" fill="#ff9ab0" opacity=".9" font-family="Georgia,Times New Roman,serif" font-size="77" font-style="italic" font-weight="bold" letter-spacing="2" filter="url(#shadow)">MICHAEL</text>
+<text x="485" y="158" fill="#fff1f4" font-family="Georgia,Times New Roman,serif" font-size="77" font-style="italic" font-weight="bold" letter-spacing="2" filter="url(#shadow)">CHOPRA</text>
+<path d="M80 180H780" stroke="#ff5579" stroke-width="2"/><path d="M80 186H430" stroke="#ffb2c2" stroke-opacity=".45" stroke-width="1"/>
+<text x="82" y="222" fill="#ffc3d0" font-family="monospace" font-size="17" letter-spacing="5">COMPUTER SCIENCE  //  AI  //  GENAI</text>
+<g fill="#ff5579"><rect x="82" y="246" width="12" height="12"/><rect x="102" y="246" width="12" height="12"/><rect x="122" y="246" width="12" height="12"/><rect x="142" y="246" width="12" height="12"/></g>
 </svg>
