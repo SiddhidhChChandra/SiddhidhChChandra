@@ -88,8 +88,6 @@ I enjoy understanding how things work under the hood, turning concepts into prac
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/dante-snake-slash-clean.gif" width="64%" alt="Animated Dante sword slash" />
-<br/><br/>
 <img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/github-contribution-grid-snake.svg" width="100%" alt="Animated GitHub contribution snake" />
 </div>
 
