@@ -3,7 +3,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 import io, os, shutil, tempfile
 
-ROOT=Path.cwd(); DIST=ROOT/"dist"; snake=DIST/"github-contribution-grid-snake.svg"
+ROOT=Path.cwd(); DIST=ROOT/"dist"; DIST.mkdir(exist_ok=True); os.chmod(DIST,0o755); snake=DIST/"github-contribution-grid-snake.svg"
 dante=ROOT/"dante-snake-slash.gif"; out=DIST/"dante-contribution-battle.gif"
 if not snake.exists(): raise SystemExit("Contribution snake SVG was not generated.")
 if not dante.exists(): raise SystemExit("dante-snake-slash.gif is missing from repository root.")
