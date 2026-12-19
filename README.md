@@ -2,8 +2,14 @@
 
 <img src="./assets/oxblood-pixel-wave.svg" width="100%" alt="Custom pixelated black-to-crimson wave header" />
 
+<table width="100%" align="center"><tr>
+<td width="24%" align="center" valign="middle"><img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/pixel-wave-left.gif" width="100%" alt="Animated oxblood pixel waves" /></td>
+<td width="52%" align="center" valign="middle"><img src="./Ultrakill%20asthetic.jpeg" width="100%" alt="Ultrakill gothic artwork" /></td>
+<td width="24%" align="center" valign="middle"><img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/pixel-wave-right.gif" width="100%" alt="Animated oxblood pixel waves" /></td>
+</tr></table>
+
 <p align="center">
-  <img src="./Ultrakill%20asthetic.jpeg" width="58%" alt="Ultrakill gothic artwork" />
+  <img src="./assets/michael-chopra-wordmark.svg" width="92%" alt="Michael Chopra in a crimson gradient display typeface" />
 </p>
 
 <br/>
@@ -82,7 +88,7 @@ I enjoy understanding how things work under the hood, turning concepts into prac
 
 <div align="center">
 
-<img src="./dante-snake-slash.gif" width="64%" alt="Animated Dante sword slash" />
+<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/dante-snake-slash-clean.gif" width="64%" alt="Animated Dante sword slash" />
 <br/><br/>
 <img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/github-contribution-grid-snake.svg" width="100%" alt="Animated GitHub contribution snake" />
 </div>
