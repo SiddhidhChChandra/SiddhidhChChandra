@@ -2,7 +2,7 @@
 
 <img src="./assets/oxblood-pixel-wave.svg" width="100%" alt="Custom pixelated black-to-crimson wave header" />
 
-<img src="./assets/ultrakill-bg.jpg" width="340" alt="Ultrakill-inspired red and black gothic artwork" />
+<img src="./Ultrakill%20asthetic.jpeg" width="340" alt="Ultrakill-inspired red and black gothic artwork" />
 
 <br/>
 
