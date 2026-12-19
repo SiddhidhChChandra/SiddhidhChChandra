@@ -1,0 +1,55 @@
+from pathlib import Path
+from PIL import Image
+from playwright.sync_api import sync_playwright
+import tempfile, time
+
+ROOT = Path.cwd()
+snake = ROOT / "dist" / "github-contribution-grid-snake.svg"
+dante = ROOT / "dante-snake-slash.gif"
+out = ROOT / "dist" / "dante-contribution-battle.gif"
+if not snake.exists():
+    raise SystemExit("Contribution snake SVG was not generated.")
+if not dante.exists():
+    raise SystemExit("dante-snake-slash.gif is missing from repository root.")
+
+html = f"""<!doctype html><html><head><meta charset='utf-8'>
+<style>
+*{{box-sizing:border-box}} html,body{{margin:0;width:880px;height:230px;background:#080609;overflow:hidden}}
+.stage{{position:relative;width:880px;height:230px;background:linear-gradient(90deg,#080609,#260914 50%,#080609);overflow:hidden}}
+.snake{{position:absolute;left:0;top:18px;width:880px;height:192px}}
+.dante{{position:absolute;top:24px;left:-170px;width:170px;height:160px;object-fit:contain;z-index:3;animation:slash 17.3s linear infinite;filter:drop-shadow(0 0 9px #e13a5b)}}
+@keyframes slash{{0%{{transform:translateX(0) scale(.92);opacity:0}}4%{{opacity:1}}48%{{transform:translateX(530px) scale(1.08);opacity:1}}54%{{transform:translateX(610px) scale(1.1);opacity:1}}62%{{transform:translateX(740px) scale(.98);opacity:.9}}70%,100%{{transform:translateX(1060px) scale(.9);opacity:0}}}}
+.slash{{position:absolute;z-index:2;left:0;top:105px;width:100%;height:3px;background:linear-gradient(90deg,transparent,#ff5278,#ffd2dc,transparent);opacity:0;transform:rotate(-8deg);animation:flash 17.3s linear infinite;box-shadow:0 0 12px #ff315f}}
+@keyframes flash{{0%,48%,58%,100%{{opacity:0}}51%{{opacity:1}}53%{{opacity:.75}}}}
+.caption{{position:absolute;bottom:0;left:0;width:100%;text-align:center;color:#ff8fa8;font:11px monospace;letter-spacing:3px}}
+</style></head><body><div class='stage'>
+<img class='snake' src='file://{snake.as_posix()}'/>
+<div class='slash'></div>
+<img class='dante' src='file://{dante.as_posix()}'/>
+<div class='caption'>DANTE // CONTRIBUTION BATTLE</div>
+</div></body></html>"""
+
+with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
+    f.write(html)
+    html_path = Path(f.name)
+
+frames = []
+with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page(viewport={"width":880,"height":230}, device_scale_factor=1)
+    page.goto(html_path.as_uri())
+    page.wait_for_function("""() => [...document.images].every(i => i.complete && i.naturalWidth > 0)""", timeout=30000)
+    page.wait_for_timeout(500)
+    # Sample the complete 17.3-second contribution-snake loop.
+    for _ in range(72):
+        frames.append(Image.open(__import__("io").BytesIO(page.screenshot())).convert("RGB"))
+        page.wait_for_timeout(240)
+    browser.close()
+
+# Convert frames to a compact looping GIF.
+palette_frames = []
+for frame in frames:
+    palette_frames.append(frame.quantize(colors=128, method=Image.Quantize.FASTOCTREE))
+palette_frames[0].save(out, save_all=True, append_images=palette_frames[1:],
+                       duration=240, loop=0, optimize=True, disposal=2)
+print(f"Wrote {out} ({out.stat().st_size} bytes)")
