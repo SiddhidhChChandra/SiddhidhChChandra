@@ -8,7 +8,7 @@ DIST = ROOT / "profile-dist"
 DIST.mkdir(exist_ok=True)
 
 # Broad horizontal pixel bands that travel sideways. No flame tongues/shapes.
-W, H = 84, 300
+W, H = 84, 325
 COLORS = [
     (5, 3, 8), (13, 4, 11), (27, 5, 15), (48, 6, 20),
     (73, 7, 25), (101, 8, 31), (132, 10, 39), (164, 13, 48),
@@ -35,7 +35,7 @@ def make_wave(seed, mirror=False):
                 grad = int((y/(H-1))*4.0)
                 idx = max(0, min(len(COLORS)-1, grad + band))
                 px[x,y] = COLORS[idx]
-        frames.append(im.resize((336,1200), Image.Resampling.NEAREST))
+        frames.append(im.resize((336,1300), Image.Resampling.NEAREST))
     return frames
 
 for seed,name,mirror in [(31,"pixel-wave-left.gif",False),(73,"pixel-wave-right.gif",True)]:
