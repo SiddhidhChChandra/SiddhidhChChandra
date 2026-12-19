@@ -63,71 +63,79 @@ for frames, name in [(left_frames, "pixel-fire-left.gif"), (right_frames, "pixel
     frames[0].save(DIST/name, save_all=True, append_images=frames[1:], duration=85,
                    loop=0, disposal=2, optimize=False)
 
-# Animated typewriter wordmark for the top of the profile.
-# Recreates the existing oxblood banner and reveals MICHAEL CHOPRA character by character.
+# Refined animated name banner: one consistent premium typeface, restrained
+# oxblood lighting, no blocky skyline. Dante appears as a subtle animated accent.
 from PIL import ImageDraw, ImageFont
 
 BW, BH = 1200, 300
+font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"
+small_path = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 try:
-    font_main = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf", 91)
-    font_script = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-BoldItalic.ttf", 77)
-    font_small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 15)
-    font_sub = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 17)
+    name_font = ImageFont.truetype(font_path, 78)
+    small_font = ImageFont.truetype(small_path, 14)
+    sub_font = ImageFont.truetype(small_path, 15)
 except OSError:
-    font_main = ImageFont.load_default()
-    font_script = ImageFont.load_default()
-    font_small = font_main
-    font_sub = font_main
+    name_font = ImageFont.load_default()
+    small_font = name_font
+    sub_font = name_font
 
-# Fixed banner background: dark oxblood gradient, pixel skyline and tiny sparks.
+# Clean, dark oxblood gradient with a soft red glow and a restrained slash motif.
 yy, xx = np.mgrid[0:BH, 0:BW]
 t = xx / float(BW-1)
-stops = np.array([[5,5,7],[22,7,14],[75,11,32],[169,22,59],[237,49,89]], dtype=np.float32)
+stops = np.array([[5,5,8],[17,5,12],[43,7,21],[74,9,29],[105,12,38]], dtype=np.float32)
 pos = t * (len(stops)-1)
 lo = np.floor(pos).astype(int)
 hi = np.minimum(lo+1, len(stops)-1)
 mix = (pos-lo)[...,None]
 bg = (stops[lo]*(1-mix)+stops[hi]*mix).astype(np.uint8)
-# subtle scanline/pixel texture
-bg[yy[:, 0] % 32 == 0, :, :] = (bg[yy[:, 0] % 32 == 0, :, :] * 0.82).astype(np.uint8)
+# Soft glow concentrated behind the right-hand accent.
+glow = np.exp(-(((xx-1030)/250.0)**2 + ((yy-145)/190.0)**2))[:,:,None]
+bg = np.clip(bg.astype(np.float32) + glow*np.array([72,5,25],dtype=np.float32),0,255).astype(np.uint8)
 base_banner = Image.fromarray(bg, "RGB")
 bd = ImageDraw.Draw(base_banner, "RGBA")
-for x,y,w,h in [(96,78,12,12),(132,110,8,8),(740,54,10,10),(812,82,8,8),(1036,44,12,12),(1120,96,8,8),(920,218,10,10),(1080,194,12,12)]:
-    bd.rectangle((x,y,x+w,y+h), fill=(255,107,138,170))
-bd.polygon([(0,210),(96,210),(96,194),(160,194),(160,222),(224,222),(224,190),(288,190),(288,204),(352,204),(352,168),(416,168),(416,190),(480,190),(480,152),(544,152),(544,177),(608,177),(608,137),(672,137),(672,165),(736,165),(736,119),(800,119),(800,145),(864,145),(864,105),(928,105),(928,130),(992,130),(992,85),(1056,85),(1056,110),(1120,110),(1120,70),(1200,70),(1200,300),(0,300)], fill=(8,5,12,180))
-bd.text((78,75), "DEVELOPER / PROFILE", font=font_small, fill=(255,195,208,255), spacing=7)
-bd.text((82,222), "COMPUTER SCIENCE  //  AI  //  GENAI", font=font_sub, fill=(255,195,208,255))
-for x in (82,102,122,142):
-    bd.rectangle((x,246,x+12,258), fill=(255,85,121,255))
+bd.polygon([(880,0),(1010,0),(820,300),(700,300)], fill=(160,18,52,34))
+bd.line((900,0,720,300), fill=(255,75,112,80), width=2)
+bd.text((72,62), "DEVELOPER  /  PROFILE", font=small_font, fill=(224,166,180,255))
+bd.text((74,238), "COMPUTER SCIENCE   //   AI   //   GENAI", font=sub_font, fill=(210,158,172,255))
+bd.line((74,256,790,256), fill=(145,28,57,180), width=2)
+bd.line((74,260,420,260), fill=(255,92,128,110), width=1)
 
-def text_width(draw, value, font):
-    return draw.textbbox((0,0), value, font=font)[2]
+# Use the cleaned Dante frames already prepared above, cropped to a compact accent.
+dante_rgb = [im.convert("RGB") for im in encoded]
+def make_dante_accent(index):
+    src = dante_rgb[index % len(dante_rgb)]
+    # Fit without distortion, keeping the character/action fully inside its panel.
+    target_w, target_h = 205, 250
+    scale = min(target_w/src.width, target_h/src.height)
+    size = (max(1,int(src.width*scale)), max(1,int(src.height*scale)))
+    return src.resize(size, Image.Resampling.LANCZOS)
 
-def wordmark_frame(count, cursor_on=True):
+def wordmark_frame(count, cursor_on=True, frame_index=0):
     im = base_banner.copy()
     d = ImageDraw.Draw(im)
-    first = "MICHAEL"[:min(count,7)]
-    second_count = max(0, count-7)
-    second = "CHOPRA"[:min(second_count,6)]
-    x1, y = 75, 158
-    d.text((x1,y), first, font=font_main, fill=(255,154,176), anchor="ls", stroke_width=1, stroke_fill=(62,5,23))
-    x2 = 485
-    if second:
-        d.text((x2,y), second, font=font_script, fill=(255,241,244), anchor="ls", stroke_width=1, stroke_fill=(80,8,28))
-    end_x = x2 + text_width(d, second, font_script) if second else x1 + text_width(d, first, font_main)
+    full = "MICHAEL CHOPRA"
+    visible = full[:max(0,min(count,len(full)))]
+    x, baseline = 72, 168
+    d.text((x,baseline), visible, font=name_font, fill=(255,226,234), anchor="ls",
+           stroke_width=1, stroke_fill=(91,9,31))
+    box = d.textbbox((x,baseline), visible, font=name_font, anchor="ls")
+    end_x = box[2]
     if cursor_on:
-        d.rectangle((end_x+7, 88, end_x+13, 165), fill=(255,224,234))
-    d.line((80,180,780,180), fill=(255,85,121), width=2)
-    d.line((80,186,430,186), fill=(255,178,194,120), width=1)
+        d.rounded_rectangle((end_x+9,91,end_x+16,174), radius=2, fill=(255,105,145))
+    accent = make_dante_accent(frame_index)
+    ax = 965
+    ay = (BH-accent.height)//2
+    # Dark transparent-looking backing keeps the Dante cutout integrated with banner.
+    d.rounded_rectangle((940,22,1180,278), radius=8, fill=(4,2,6,190), outline=(164,30,65,120), width=2)
+    im.paste(accent,(ax+(205-accent.width)//2,ay))
     return im
 
 frames, durations = [], []
-# Type each character in sequence, then blink cursor and hold the completed name.
-for n in range(14):
-    frames.append(wordmark_frame(n+1, True)); durations.append(105)
+for n in range(1,15):
+    frames.append(wordmark_frame(n, True, n*2)); durations.append(110)
 for blink in range(8):
-    frames.append(wordmark_frame(13, blink % 2 == 0)); durations.append(170)
-frames.append(wordmark_frame(13, False)); durations.append(1500)
+    frames.append(wordmark_frame(14, blink % 2 == 0, 28+blink*2)); durations.append(160)
+frames.append(wordmark_frame(14, False, 48)); durations.append(1500)
 frames[0].save(DIST/"animated-name-banner.gif", save_all=True, append_images=frames[1:],
                duration=durations, loop=0, disposal=2, optimize=True)
 
