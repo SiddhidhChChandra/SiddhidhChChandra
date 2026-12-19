@@ -34,6 +34,9 @@ jobs:
           pip install pillow playwright
           playwright install --with-deps chromium
 
+      - name: Generate animated pixel-wave side panels
+        run: python .github/scripts/generate_pixel_waves.py
+
       - name: Render Dante over live contribution snake
         run: python .github/scripts/render_dante_battle.py
 
