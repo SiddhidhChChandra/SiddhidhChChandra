@@ -77,30 +77,26 @@ for i in range(getattr(src,"n_frames",1)):
     rgba_frames.append(frame)
     durations.append(src.info.get("duration",120))
 
-# One global palette prevents per-frame palette flashes. Palette index 0 is transparency.
+# Composite every frame onto the same dark oxblood canvas.
+# Opaque frames + a shared palette + disposal=1 prevent transparent-black flashes.
 samples=[]
 for fr in rgba_frames:
-    rgb=Image.new("RGB",fr.size,(20,4,10))
+    rgb=Image.new("RGB",fr.size,(8,3,8))
     rgb.paste(fr.convert("RGB"),mask=fr.getchannel("A"))
     samples.append(rgb)
-sheet=Image.new("RGB",(samples[0].width, samples[0].height*len(samples)),(20,4,10))
+sheet=Image.new("RGB",(samples[0].width, samples[0].height*len(samples)),(8,3,8))
 for i,im in enumerate(samples): sheet.paste(im,(0,i*im.height))
-global_pal=sheet.quantize(colors=255,method=Image.Quantize.FASTOCTREE)
+global_pal=sheet.quantize(colors=256,method=Image.Quantize.FASTOCTREE)
 palette=global_pal.getpalette()[:]
 palette=palette+[0]*(768-len(palette))
-palette[0:3]=[20,4,10]
 pal_img=Image.new("P",(1,1)); pal_img.putpalette(palette)
 encoded=[]
-for fr in rgba_frames:
-    rgb=Image.new("RGB",fr.size,(20,4,10))
-    rgb.paste(fr.convert("RGB"),mask=fr.getchannel("A"))
+for rgb in samples:
     p=rgb.quantize(palette=pal_img,dither=Image.Dither.NONE)
-    mask=fr.getchannel("A").point(lambda a:255 if a==0 else 0)
-    p.paste(0,mask=mask)
     p.putpalette(palette)
     encoded.append(p)
 encoded[0].save(DIST/"dante-snake-slash-clean.gif",save_all=True,append_images=encoded[1:],
-                duration=durations,loop=0,transparency=0,disposal=2,optimize=False)
+                duration=durations,loop=0,disposal=1,optimize=False)
 snake = ROOT / "dist" / "github-contribution-grid-snake.svg"
 if snake.exists():
     (DIST / snake.name).write_bytes(snake.read_bytes())
