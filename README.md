@@ -73,13 +73,13 @@ I enjoy understanding how things work under the hood, turning concepts into prac
 <br/><br/>
 <img width="72%" src="https://streak-stats.demolab.com?user=SiddhidhChChandra&hide_border=true&background=210810&ring=E13A5B&fire=FF6B88&currStreakLabel=E13A5B&sideLabels=FFE8ED&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=C98A99" alt="GitHub contribution streak" />
 <br/><br/>
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=SiddhidhChChandra&bg_color=210810&color=FFE8ED&line=E13A5B&point=FFB2C1&area=true&area_color=8F1534&hide_border=true" alt="Contribution activity graph" />
+<img width="100%" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=SiddhidhChChandra&bg_color=210810&color=FFE8ED&line=E13A5B&point=FFB2C1&area=true&area_color=8F1534&hide_border=true&custom_title=CONTRIBUTION%20ACTIVITY" alt="Contribution activity graph" />
 </div>
 
 ## <img src="https://img.shields.io/badge/05-CONTRIBUTION_SIGNAL-B51F45?style=for-the-badge&labelColor=210810" />
 
 <div align="center">
-<img src="./assets/github-contribution-grid-snake.svg" alt="Animated contribution graph" width="100%" />
+<img src="https://raw.githubusercontent.com/SiddhidhChChandra/SiddhidhChChandra/output/github-contribution-grid-snake.svg" alt="Animated contribution graph" width="100%" />
 </div>
 
 <div align="center">
