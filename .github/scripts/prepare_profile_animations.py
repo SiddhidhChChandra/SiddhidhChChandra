@@ -7,63 +7,50 @@ ROOT = Path.cwd()
 DIST = ROOT / "profile-dist"
 DIST.mkdir(exist_ok=True)
 
-# One continuous, tall retro-fire field spans both side panels and the hidden centre.
-# Both GIFs are crops of the same frames: one seamless right-to-left fire stream.
+# One continuous retro fire simulation. The left and right GIFs are crops
+# of a single global canvas and therefore never repeat or drift out of sync.
 import numpy as np
 
-W, H = 252, 430                 # taller ratio so side flames reach artwork top and bottom
-PANEL_W = 84
-SCALE = 4
-FRAMES = 48
-rng = np.random.default_rng(2026)
+PANEL_W, H, SCALE, FRAMES = 84, 500, 4, 48
+W = PANEL_W * 3
+rng = np.random.default_rng(20261219)
 
-# Smooth low-resolution noise fields create turbulent, irregular flame boundaries.
-def noise_field(height, width, seed, scale_x=1, scale_y=1):
-    local = np.random.default_rng(seed)
-    small = Image.fromarray((local.random((max(2,height//scale_y), max(2,width//scale_x))) * 255).astype("uint8"))
-    return np.asarray(small.resize((width,height), Image.Resampling.BICUBIC), dtype=np.float32) / 255.0
-
-noise_a = noise_field(H, W, 21, 5, 12)
-noise_b = noise_field(H, W, 22, 2, 5)
-noise_c = noise_field(H, W, 23, 1, 2)
+# Doom-style heat propagation: hot fuel at the bottom cools as it rises.
+# Horizontal drift is biased left, with turbulent sideways displacement.
+heat = np.zeros((H, W), dtype=np.float32)
 palette = np.array([
-    [2, 1, 5], [7, 2, 9], [15, 3, 14], [29, 4, 21],
-    [48, 5, 29], [72, 7, 39], [99, 9, 51], [130, 12, 65],
-    [163, 17, 82], [194, 24, 101], [222, 37, 124],
-    [244, 62, 151], [255, 103, 181], [255, 158, 207],
-    [255, 211, 232], [255, 246, 250]
+    [0,0,2], [3,1,5], [8,2,10], [16,3,16], [29,4,23],
+    [48,5,31], [70,7,42], [94,9,54], [120,12,68],
+    [148,16,84], [177,22,103], [204,31,125],
+    [229,48,151], [247,79,177], [255,124,203],
+    [255,181,226], [255,226,241], [255,250,252]
 ], dtype=np.uint8)
 
 left_frames, right_frames = [], []
 for frame in range(FRAMES):
-    # Scroll the same global noise field horizontally: motion is right-to-left.
-    shift = int(round(frame * 5.25))
-    xs = (np.arange(W) + shift) % W
-    a = noise_a[:, xs]
-    b = noise_b[:, (xs + frame * 2) % W]
-    c = noise_c[:, (xs + frame * 3) % W]
+    # Multiple simulation steps per displayed frame create fluid rising motion.
+    for _ in range(5):
+        heat[-1, :] = rng.uniform(185, 255, W)
+        heat[-2, :] = np.maximum(heat[-2, :], rng.uniform(145, 235, W))
+        new = np.zeros_like(heat)
+        # Each cell inherits heat from below with cooling and slight lateral wind.
+        for y in range(H - 1):
+            wind = (rng.random(W) * 3.0).astype(np.int32)
+            src = (np.arange(W) + wind - 1) % W  # drift left/up
+            cooling = rng.uniform(5.0, 26.0, W)
+            new[y, :] = np.maximum(0, heat[y+1, src] - cooling)
+        heat = new
 
-    # Flame tongues rise from the bottom, with noisy tips and a rolling smoky crown.
-    yy = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]  # top=0, bottom=1
-    turbulence = (a - 0.5) * 0.27 + (b - 0.5) * 0.23 + (c - 0.5) * 0.15
-    wave = (0.10 * np.sin(xs[None, :] * 0.075 - frame * 0.19 + yy * 8.0)
-            + 0.055 * np.sin(xs[None, :] * 0.031 + frame * 0.13 - yy * 17.0))
-    # The flame front undulates; bright cores form beneath darker smoky gaps.
-    flame_front = 0.24 + 0.15 * np.sin(xs[None, :] * 0.045 - frame * 0.17) + turbulence * 0.42
-    height_field = yy - flame_front
-    body = np.clip((height_field + wave + turbulence * 0.48) * 2.8, 0, 1)
-    core = np.clip((body - 0.46) * 1.75 + (c - 0.43) * 0.34, 0, 1)
-    # Dark, moving smoke pockets and black flicker break up the glow.
-    smoke = np.clip((a * 0.65 + b * 0.35 - 0.52) * 1.8, 0, 0.55)
-    intensity = np.clip(body * (1.0 - smoke * 0.48) + core * 0.30, 0, 1)
-
-    # Hot white/pink highlights appear as small, irregular flame cores near the base.
-    hot_mask = (intensity > 0.72) & (c > 0.70) & (yy > 0.58)
-    intensity = np.clip(intensity + hot_mask.astype(np.float32) * 0.20, 0, 1)
-    idx = np.clip((intensity * (len(palette) - 1)).astype(np.int16), 0, len(palette)-1)
+    # Add smoky black gaps and flickering highlights without breaking flame shape.
+    display = heat.copy()
+    smoke = rng.random((H, W)) < 0.055
+    display[smoke] *= rng.uniform(0.12, 0.42, smoke.sum())
+    hot = (display > 218) & (rng.random((H, W)) > 0.72)
+    display[hot] = np.minimum(255, display[hot] + 35)
+    idx = np.clip((display / 255.0 * (len(palette)-1)).astype(np.int16), 0, len(palette)-1)
     rgb = Image.fromarray(palette[idx], "RGB")
 
-    # Crop left and right windows from the same full-width frame.
+    # A single continuous canvas: side windows are not mirrored or duplicated.
     left = rgb.crop((0, 0, PANEL_W, H)).resize((PANEL_W*SCALE, H*SCALE), Image.Resampling.NEAREST)
     right = rgb.crop((2*PANEL_W, 0, 3*PANEL_W, H)).resize((PANEL_W*SCALE, H*SCALE), Image.Resampling.NEAREST)
     left_frames.append(left)
